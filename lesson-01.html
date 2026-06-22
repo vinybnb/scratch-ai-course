@@ -3,88 +3,146 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Buổi 1: Hello AI - Scratch & AI</title>
+    <title>Buổi 1: Vibe Coding - Scratch & AI</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reset.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/theme/dracula.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800;900&display=swap" rel="stylesheet">
     <style>
         .reveal { font-family: 'Be Vietnam Pro', sans-serif; }
         .reveal h1, .reveal h2, .reveal h3 { font-family: 'Be Vietnam Pro', sans-serif; text-transform: none; font-weight: 800; }
         .text-orange { color: #FF8C00; }
         .text-blue { color: #4D97FF; }
         .text-green { color: #4CBF56; }
-        .box { background: rgba(255,255,255,0.05); border: 2px solid rgba(255,255,255,0.1); border-radius: 15px; padding: 30px; margin-top: 20px; }
+        .box { background: rgba(255,255,255,0.05); border: 2px solid rgba(255,255,255,0.1); border-radius: 15px; padding: 30px; margin-top: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .prompt-box { background: rgba(77, 151, 255, 0.1); border-left: 5px solid #4D97FF; padding: 20px; text-align: left; font-family: monospace; font-size: 0.8em; margin: 20px 0; border-radius: 0 10px 10px 0;}
+        .highlight { color: #FFD700; font-weight: bold; }
     </style>
 </head>
 <body>
     <div class="reveal">
         <div class="slides">
-            <!-- Slide 1: Tiêu đề -->
+            
+            <!-- Slide 1: Cover -->
             <section data-background-color="#111827">
-                <h3 class="text-orange">Vibe Coding Kids</h3>
-                <h1>Buổi 1: <span class="text-blue">Hello AI!</span></h1>
-                <p>Khám phá Trí Tuệ Nhân Tạo & Chế tạo Trợ lý ảo đầu tiên</p>
+                <h3 class="text-orange">Vibe Coding Kids 🚀</h3>
+                <h1>Buổi 1:<br><span class="text-blue">Làm quen với "Trợ lý AI"</span></h1>
+                <p>Khởi đầu hành trình trở thành Đạo diễn Công nghệ</p>
             </section>
 
-            <!-- Slide 2: Nội quy -->
+            <!-- Slide 2: Rules -->
             <section>
                 <h2>Nội quy lớp học 📜</h2>
                 <div class="box">
                     <ul>
-                        <li>Tập trung cao độ 🎯</li>
-                        <li>Dám nghĩ dám làm (Tự do Vibe) 💡</li>
-                        <li>Sẵn sàng giúp đỡ bạn bè 🤝</li>
+                        <li><span class="text-green">Tập trung</span> khi thầy cô hướng dẫn.</li>
+                        <li><span class="text-orange">Dám nghĩ, dám hỏi</span> (Hỏi thầy và hỏi cả AI).</li>
+                        <li><span class="text-blue">Tôn trọng</span> bạn bè và thỏa sức sáng tạo!</li>
                     </ul>
                 </div>
             </section>
 
-            <!-- Slide 3: AI là gì? -->
+            <!-- Slide 3: Vibe Coding là gì? -->
             <section>
                 <section>
-                    <h2>Trí tuệ nhân tạo (<span class="text-green">AI</span>) là gì?</h2>
-                    <p class="fragment fade-up">Khả năng của máy tính có thể suy nghĩ, học hỏi và làm việc giống như con người.</p>
+                    <h2>"Vibe Coding" là gì? 🤔</h2>
+                    <p class="fragment fade-up">Bình thường: Con tự nghĩ ý tưởng + Con tự gõ từng dòng code.</p>
+                    <p class="fragment fade-up"><strong>Vibe Coding:</strong> Con là <span class="highlight">Đạo diễn</span>, AI là <span class="highlight">Trợ lý</span>.</p>
                 </section>
                 <section>
-                    <h2>AI ở quanh ta 🌍</h2>
-                    <ul>
-                        <li class="fragment">Face ID mở khóa điện thoại 📱</li>
-                        <li class="fragment">Siri, Google Assistant, ChatGPT 🤖</li>
-                        <li class="fragment">YouTube tự động gợi ý video bạn thích 📺</li>
-                    </ul>
+                    <h2>Quyền năng của Đạo diễn 🎬</h2>
+                    <div class="box">
+                        <p>Đạo diễn (Là các con) sẽ:</p>
+                        <ul>
+                            <li>Ra lệnh cho Trợ lý AI nghĩ ý tưởng.</li>
+                            <li>Lựa chọn ý tưởng hay nhất.</li>
+                            <li>Dùng các khối lệnh Scratch để biến ý tưởng thành sự thật!</li>
+                        </ul>
+                    </div>
                 </section>
             </section>
 
-            <!-- Slide 4: Giới thiệu dự án -->
+            <!-- Slide 4: Làm quen AI -->
             <section data-background-color="#1F2937">
-                <h2 class="text-orange">Dự án hôm nay</h2>
-                <h3>Ứng dụng Dịch thuật Đa ngữ 🗣️</h3>
-                <p>Chúng ta sẽ dạy chú mèo Scratch biết:</p>
-                <ul>
-                    <li>Nghe hiểu văn bản (NLP)</li>
-                    <li>Nói ra tiếng người (Text-to-Speech)</li>
-                    <li>Dịch sang 100+ ngôn ngữ khác nhau (Translate)</li>
-                </ul>
+                <section>
+                    <h2 class="text-blue">Gặp gỡ Trợ lý AI 🤖</h2>
+                    <p>AI (Trí tuệ nhân tạo) giống như một cuốn từ điển biết tuốt, nhưng nó cần con hỏi đúng cách.</p>
+                    <p>Cách đặt câu hỏi cho AI được gọi là: <br><strong class="text-orange" style="font-size: 1.5em;">Prompting</strong></p>
+                </section>
+                <section>
+                    <h2>Công thức Prompt siêu việt 📝</h2>
+                    <div class="box">
+                        <ol>
+                            <li><strong>Đóng vai:</strong> "Hãy đóng vai một..."</li>
+                            <li><strong>Nhiệm vụ:</strong> "Giúp tôi làm việc này..."</li>
+                            <li><strong>Chi tiết:</strong> "Chỉ dài 3 câu, hài hước..."</li>
+                        </ol>
+                    </div>
+                </section>
+                <section>
+                    <h2>Thực hành Prompt 1 🎯</h2>
+                    <p>Mở công cụ AI (ChatGPT/Gemini) và gõ lệnh sau:</p>
+                    <div class="prompt-box">
+                        "Hãy đóng vai một nhà văn hài hước. Giúp tôi viết 3 câu thoại ngắn để một chú Mèo giới thiệu bản thân mình với các bạn học sinh tiểu học."
+                    </div>
+                    <p class="fragment text-green">👉 Hãy đọc thử kết quả AI trả về nhé!</p>
+                </section>
             </section>
 
-            <!-- Slide 5: Thực hành -->
+            <!-- Slide 5: Scratch Basics -->
             <section>
-                <h2>Let's Code! 💻</h2>
+                <section>
+                    <h2>Bắt tay vào Scratch 🐱</h2>
+                    <p>Giờ chúng ta đã có kịch bản từ AI, hãy mang nó vào phần mềm lập trình Scratch.</p>
+                </section>
+                <section>
+                    <h2>3 Khu vực chính của Scratch 🗺️</h2>
+                    <div class="box">
+                        <ul>
+                            <li><strong class="text-blue">Sân khấu (Stage):</strong> Nơi nhân vật diễn.</li>
+                            <li><strong class="text-orange">Khu vực Nhân vật:</strong> Chọn diễn viên và phông nền.</li>
+                            <li><strong class="text-green">Khu vực Code:</strong> Nơi lắp ghép các khối lệnh.</li>
+                        </ul>
+                    </div>
+                </section>
+            </section>
+
+            <!-- Slide 6: First code -->
+            <section>
+                <h2>Câu lệnh đầu tiên 🧩</h2>
+                <div class="box">
+                    <p>Để Mèo nói ra kịch bản của AI, chúng ta dùng khối lệnh:</p>
+                    <ul>
+                        <li>Sự kiện (Màu vàng): <strong>Khi bấm vào lá cờ xanh</strong></li>
+                        <li>Hiển thị (Màu tím): <strong>Nói [ Xin chào! ] trong [ 2 ] giây</strong></li>
+                    </ul>
+                </div>
+                <p class="fragment highlight" style="margin-top: 20px;">Nhiệm vụ: Lắp 3 khối lệnh "Nói" và copy 3 câu thoại của AI vào đó!</p>
+            </section>
+
+            <!-- Slide 7: Mini Challenge -->
+            <section data-background-color="#2c112d">
+                <h2 class="text-orange">Thử thách Đạo diễn 🎬</h2>
                 <div class="box">
                     <ol>
-                        <li>Mở trang web <strong>PictoBlox</strong> hoặc <strong>Scratch</strong></li>
-                        <li>Thêm tiện ích (Extension): <strong>Text to Speech</strong></li>
-                        <li>Thêm tiện ích: <strong>Translate</strong></li>
+                        <li>Yêu cầu AI viết thêm kịch bản Mèo kể về món ăn yêu thích của mình.</li>
+                        <li>Đổi phông nền Sân khấu (Backdrop) thành một nơi Mèo thích.</li>
+                        <li>Lắp thêm code để Mèo nói đoạn kịch bản mới!</li>
                     </ol>
                 </div>
             </section>
 
-            <!-- Slide 6: Tổng kết -->
+            <!-- Slide 8: Kết thúc -->
             <section>
-                <h2>Chúc mừng! 🎉</h2>
-                <p>Các bạn vừa lập trình thành công một sản phẩm tích hợp Trí Tuệ Nhân Tạo!</p>
-                <p class="text-green">Hẹn gặp lại ở Buổi 2: Nhận diện khuôn mặt (Computer Vision)</p>
+                <h2>Tổng kết Buổi 1 🎉</h2>
+                <ul>
+                    <li>Biết cách dùng "Prompt" để xin AI ý tưởng.</li>
+                    <li>Nắm được giao diện cơ bản của Scratch.</li>
+                    <li>Sử dụng thành thạo khối lệnh <strong>Nói (Say)</strong>.</li>
+                </ul>
+                <h3 class="text-green" style="margin-top: 40px;">Hẹn gặp lại ở Buổi 2! 👋</h3>
             </section>
+
         </div>
     </div>
 
