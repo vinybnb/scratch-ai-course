@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Coding: Scratch & AI cho Trẻ Em</title>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF8C00; /* Scratch Orange */
+            --purple: #9966FF; /* Scratch Purple */
+            --accent: #4CBF56; /* Scratch Green */
+            --success: #4D97FF; /* Scratch Blue */
+            --secondary: #FF661A;
+            --bg: #111827;
+            --card: rgba(255,255,255,0.05);
+            --border: rgba(255,255,255,0.1);
+            --text: #F3F4F6;
+            --dim: #9CA3AF;
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        /* Animated background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background:
+                radial-gradient(circle at 10% 20%, rgba(255,140,0,0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(77,151,255,0.08) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(153,102,255,0.05) 0%, transparent 50%);
+            z-index: -1;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 24px;
+        }
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .header .tag {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--purple));
+            color: #fff;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 8px 24px;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(255,140,0,0.3);
+        }
+        .header h1 {
+            font-size: 52px;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #FFD700, #FF8C00, #FF661A);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .header p {
+            font-size: 18px;
+            color: var(--dim);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+        /* Stats bar */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        .stat {
+            text-align: center;
+            background: rgba(255,255,255,0.03);
+            padding: 15px 30px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+        .stat-value {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--success);
+        }
+        .stat-label {
+            font-size: 14px;
+            color: var(--dim);
+            margin-top: 5px;
+            font-weight: 600;
+        }
+        /* Lesson cards */
+        .lessons {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .lesson-card {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px 28px;
+            text-decoration: none;
+            color: var(--text);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .lesson-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, transparent, rgba(255,140,0,0.05));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .lesson-card:hover {
+            border-color: rgba(255,140,0,0.4);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 40px rgba(255,140,0,0.15);
+        }
+        .lesson-card:hover::before {
+            opacity: 1;
+        }
+        .lesson-num {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            font-weight: 800;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1;
+        }
+        /* Different colors for units */
+        .lesson-num.l1 { background: rgba(77,151,255,0.15); color: #4D97FF; border: 1px solid rgba(77,151,255,0.3); } /* Motion/Looks */
+        .lesson-num.l2 { background: rgba(153,102,255,0.15); color: #9966FF; border: 1px solid rgba(153,102,255,0.3); } /* Events */
+        .lesson-num.l3 { background: rgba(255,140,0,0.15); color: #FF8C00; border: 1px solid rgba(255,140,0,0.3); } /* Control */
+        .lesson-num.l4 { background: rgba(76,191,86,0.15); color: #4CBF56; border: 1px solid rgba(76,191,86,0.3); } /* AI/ML */
+        .lesson-num.l5 { background: rgba(255,102,26,0.15); color: #FF661A; border: 1px solid rgba(255,102,26,0.3); } /* Variables */
+        
+        .lesson-info {
+            flex: 1;
+            position: relative;
+            z-index: 1;
+        }
+        .lesson-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .lesson-desc {
+            font-size: 15px;
+            color: var(--dim);
+            line-height: 1.5;
+        }
+        .lesson-meta {
+            display: flex;
+            gap: 12px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+        .lesson-badge {
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-weight: 600;
+            background: rgba(255,255,255,0.08);
+            color: #D1D5DB;
+            border: 1px solid var(--border);
+        }
+        .badge-ai { color: #FFD700; border-color: rgba(255,215,0,0.3); background: rgba(255,215,0,0.1); }
+        .badge-game { color: #4CBF56; border-color: rgba(76,191,86,0.3); background: rgba(76,191,86,0.1); }
+        
+        .lesson-arrow {
+            font-size: 24px;
+            color: var(--dim);
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+        .lesson-card:hover .lesson-arrow {
+            color: var(--primary);
+            transform: translateX(6px);
+        }
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border);
+        }
+        .footer p {
+            font-size: 14px;
+            color: var(--dim);
+        }
+        @media (max-width: 600px) {
+            .header h1 { font-size: 36px; }
+            .stats { gap: 15px; }
+            .lesson-card { flex-direction: column; text-align: center; padding: 20px; }
+            .lesson-arrow { display: none; }
+            .lesson-meta { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="tag">🤖 Dành cho Lớp 5 - Lớp 9</div>
+            <h1>Scratch & AI<br>Vibe Coding Kids</h1>
+            <p>10 buổi học trải nghiệm sức mạnh của Trí tuệ Nhân tạo thông qua ngôn ngữ lập trình Scratch. Trẻ không chỉ chơi game, mà sẽ tự tạo ra các ứng dụng AI thông minh.</p>
+        </div>
+
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-value">10</div>
+                <div class="stat-label">Buổi học</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">90'</div>
+                <div class="stat-label">Thời lượng</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">8</div>
+                <div class="stat-label">Dự án AI</div>
+            </div>
+        </div>
+
+        <div class="lessons">
+            <!-- Buổi 1 -->
+            <a href="#" class="lesson-card">
+                <div class="lesson-num l1">01</div>
+                <div class="lesson-info">
+                    <div class="lesson-title">Hello AI! Trợ lý ảo đầu tiên của em</div>
+                    <div class="lesson-desc">Tìm hiểu Trí tuệ Nhân tạo là gì. Sử dụng extension Text-to-Speech và Translate trong Scratch.</div>
+                    <div class="lesson-meta">
+                        <span class="lesson-badge badge-ai">🤖 NLP Cơ bản</span>
+                        <span class="lesson-badge">Dự án: App Dịch thuật Đa ngữ</span>
+                    </div>
+                </div>
+                <div class="lesson-arrow">→</div>
+            </a>
+
+            <!-- Buổi 2 -->
+            <a href="#" class="lesson-card">
+                <div class="lesson-num l2">02</div>
+                <div class="lesson-info">
+                    <div class="lesson-title">Thị giác máy tính (Computer Vision)</div>
+                    <div class="lesson-desc">Sử dụng Camera để nhận diện khuôn mặt (Face Detection). AI hiểu biểu cảm của con người.</div>
+                    <div class="lesson-meta">
+                        <span class="lesson-badge badge-ai">👁️ Vision</span>
+                        <span class="lesson-badge badge-game">Dự án: Kính râm AI & Camera Filter</span>
+                    </div>
+                </div>
+                <div class="lesson-arrow">→</div>
+            </a>
+
+            <!-- Buổi 3 -->
+            <a href="#" class="lesson-card">
+                <div class="lesson-num l3">03</div>
+                <div class="lesson-info">
+                    <div class="lesson-title">Vibe Coding bằng Chuyển động cơ thể</div>
+                    <div class="lesson-desc">Nhận diện tư thế cơ thể (Pose Tracking). Điều khiển nhân vật trong máy tính bằng tay và chân ngoài đời thực.</div>
+                    <div class="lesson-meta">
+                        <span class="lesson-badge badge-ai">🏃 Pose Tracking</span>
+                        <span class="lesson-badge badge-game">Dự án: Chém hoa quả bằng tay không</span>
+                    </div>
+                </div>
+                <div class="lesson-arrow">→</div>
+            </a>
+
+            <!-- Buổi 4 -->
+            <a href="#" class="lesson-card">
+                <div class="lesson-num l4">04</div>
+                <div class="lesson-info">
+                    <div class="lesson-title">Machine Learning: Dạy máy tính học</div>
+                    <div class="lesson-desc">Khái niệm Supervised Learning. Sử dụng Teachable Machine để tự huấn luyện mô hình phân loại hình ảnh.</div>
+                    <div class="lesson-meta">
+                        <span class="lesson-badge badge-ai">🧠 Machine Learning</span>
+                        <span class="lesson-badge">Dự án: Thùng rác phân loại thông minh</span>
+                    </div>
+                </div>
+                <div class="lesson-arrow">→</div>
+            </a>
+
+            <!-- Buổi 5 -->
+            <a href="#" class="lesson-card">
+                <div class="lesson-num l5">05</div>
+                <div class="lesson-info">
+                    <div class="lesson-title">Tạo Bot AI Phân tích Cảm xúc</div>
+                    <div class="lesson-desc">Sử dụng Machine Learning For Kids (ML4K) để huấn luyện AI nhận biết các câu nói Tích cực / Tiêu cực.</div>
+                    <div class="lesson-meta">
+                        <span class="lesson-badge badge-ai">📝 Text Classification</span>
+                        <span class="lesson-badge">Dự án: Cú mèo Tâm lý học</span>
+                    </div>
+                </div>
+                <div class="lesson-arrow">→</div>
+            </a>
+
+            <!-- Buổi 6 -->
+            <a href="#" class="lesson-card">
+                <div class="lesson-num l1">06</div>
+                <div class="lesson-info">
+                    <div class="lesson-title">Nhận diện Đồ vật (Object Detection)</div>
+                    <div class="lesson-desc">Tích hợp mô hình nhận diện vật thể vào Scratch. Game thiết kế dựa trên đồ vật xung quanh.</div>
+                    <div class="lesson-meta">
+                        <span class="lesson-badge badge-ai">📦 Object Detection</span>
+                        <span class="lesson-badge badge-game">Dự án: Săn thú ảo trong nhà</span>
+                    </div>
+                </div>
+                <div class="lesson-arrow">→</div>
+            </a>
+
+            <!-- Buổi 7 -->
+            <a href="#" class="lesson-card">
+                <div class="lesson-num l2">07</div>
+                <div class="lesson-info">
+                    <div class="lesson-title">Trí tuệ nhân tạo đối kháng</div>
+                    <div class="lesson-desc">Lập trình Game Oẳn tù tì (Rock, Paper, Scissors) kết hợp AI nhận diện bàn tay (Hand Tracking).</div>
+                    <div class="lesson-meta">
+                        <span class="lesson-badge badge-ai">🖐️ Hand Tracking</span>
+                        <span class="lesson-badge badge-game">Dự án: Đấu trí với AI</span>
+                    </div>
+                </div>
+                <div class="lesson-arrow">→</div>
+            </a>
+
+            <!-- Buổi 8 -->
+            <a href="#" class="lesson-card">
+                <div class="lesson-num l3">08</div>
+                <div class="lesson-info">
+                    <div class="lesson-title">Nghệ thuật AI (AI Art)</div>
+                    <div class="lesson-desc">Kết hợp Voice Recognition (Nhận diện giọng nói) và công cụ Pen để vẽ tranh tự động.</div>
+                    <div class="lesson-meta">
+                        <span class="lesson-badge badge-ai">🎨 Generative Arts</span>
+                        <span class="lesson-badge">Dự án: Cây bút thần kỳ</span>
+                    </div>
+                </div>
+                <div class="lesson-arrow">→</div>
+            </a>
+
+            <!-- Buổi 9 -->
+            <a href="#" class="lesson-card">
+                <div class="lesson-num l4">09</div>
+                <div class="lesson-info">
+                    <div class="lesson-title">Lên ý tưởng Dự án Cuối khóa</div>
+                    <div class="lesson-desc">Quy trình Design Thinking. Học sinh tự chọn 1 mô hình AI (Text, Image, Pose) để thiết kế ứng dụng/game giải quyết vấn đề.</div>
+                    <div class="lesson-meta">
+                        <span class="lesson-badge">💡 Ideation</span>
+                        <span class="lesson-badge">Hackathon Phase 1</span>
+                    </div>
+                </div>
+                <div class="lesson-arrow">→</div>
+            </a>
+
+            <!-- Buổi 10 -->
+            <a href="#" class="lesson-card">
+                <div class="lesson-num l5">10</div>
+                <div class="lesson-info">
+                    <div class="lesson-title">Hoàn thiện & Thuyết trình Dự án 🏆</div>
+                    <div class="lesson-desc">Hoàn thiện code, sửa lỗi, và học kỹ năng thuyết trình, giới thiệu sản phẩm công nghệ trước phụ huynh.</div>
+                    <div class="lesson-meta">
+                        <span class="lesson-badge">🏆 Final Presentation</span>
+                        <span class="lesson-badge">Lễ Tốt nghiệp</span>
+                    </div>
+                </div>
+                <div class="lesson-arrow">→</div>
+            </a>
+
+        </div>
+
+        <div class="footer">
+            <p>Giáo án được tối ưu hóa cho học sinh Lớp 5 - Lớp 9</p>
+            <p style="margin-top:8px;">Nền tảng sử dụng: Scratch 3.0 / MachineLearningForKids / PictoBlox</p>
+        </div>
+    </div>
+</body>
+</html>
