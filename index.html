@@ -7,10 +7,10 @@
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #FF8C00; /* Scratch Orange */
-            --purple: #9966FF; /* Scratch Purple */
-            --accent: #4CBF56; /* Scratch Green */
-            --success: #4D97FF; /* Scratch Blue */
+            --primary: #FF8C00;
+            --purple: #9966FF;
+            --accent: #4CBF56;
+            --success: #4D97FF;
             --secondary: #FF661A;
             --bg: #111827;
             --card: rgba(255,255,255,0.05);
@@ -26,7 +26,6 @@
             min-height: 100vh;
             overflow-x: hidden;
         }
-        /* Animated background */
         body::before {
             content: '';
             position: fixed;
@@ -42,7 +41,6 @@
             margin: 0 auto;
             padding: 60px 24px;
         }
-        /* Header */
         .header {
             text-align: center;
             margin-bottom: 60px;
@@ -58,7 +56,6 @@
             text-transform: uppercase;
             letter-spacing: 2px;
             margin-bottom: 20px;
-            box-shadow: 0 4px 15px rgba(255,140,0,0.3);
         }
         .header h1 {
             font-size: 52px;
@@ -77,7 +74,6 @@
             margin: 0 auto;
             line-height: 1.7;
         }
-        /* Stats bar */
         .stats {
             display: flex;
             justify-content: center;
@@ -103,7 +99,6 @@
             margin-top: 5px;
             font-weight: 600;
         }
-        /* Lesson cards */
         .lessons {
             display: flex;
             flex-direction: column;
@@ -152,12 +147,11 @@
             position: relative;
             z-index: 1;
         }
-        /* Different colors for units */
-        .lesson-num.l1 { background: rgba(77,151,255,0.15); color: #4D97FF; border: 1px solid rgba(77,151,255,0.3); } /* Motion/Looks */
-        .lesson-num.l2 { background: rgba(153,102,255,0.15); color: #9966FF; border: 1px solid rgba(153,102,255,0.3); } /* Events */
-        .lesson-num.l3 { background: rgba(255,140,0,0.15); color: #FF8C00; border: 1px solid rgba(255,140,0,0.3); } /* Control */
-        .lesson-num.l4 { background: rgba(76,191,86,0.15); color: #4CBF56; border: 1px solid rgba(76,191,86,0.3); } /* AI/ML */
-        .lesson-num.l5 { background: rgba(255,102,26,0.15); color: #FF661A; border: 1px solid rgba(255,102,26,0.3); } /* Variables */
+        .lesson-num.l1 { background: rgba(77,151,255,0.15); color: #4D97FF; border: 1px solid rgba(77,151,255,0.3); }
+        .lesson-num.l2 { background: rgba(153,102,255,0.15); color: #9966FF; border: 1px solid rgba(153,102,255,0.3); }
+        .lesson-num.l3 { background: rgba(255,140,0,0.15); color: #FF8C00; border: 1px solid rgba(255,140,0,0.3); }
+        .lesson-num.l4 { background: rgba(76,191,86,0.15); color: #4CBF56; border: 1px solid rgba(76,191,86,0.3); }
+        .lesson-num.l5 { background: rgba(255,102,26,0.15); color: #FF661A; border: 1px solid rgba(255,102,26,0.3); }
         
         .lesson-info {
             flex: 1;
@@ -196,14 +190,11 @@
             font-size: 24px;
             color: var(--dim);
             transition: all 0.3s ease;
-            position: relative;
-            z-index: 1;
         }
         .lesson-card:hover .lesson-arrow {
             color: var(--primary);
             transform: translateX(6px);
         }
-        /* Footer */
         .footer {
             text-align: center;
             margin-top: 60px;
@@ -214,21 +205,14 @@
             font-size: 14px;
             color: var(--dim);
         }
-        @media (max-width: 600px) {
-            .header h1 { font-size: 36px; }
-            .stats { gap: 15px; }
-            .lesson-card { flex-direction: column; text-align: center; padding: 20px; }
-            .lesson-arrow { display: none; }
-            .lesson-meta { justify-content: center; }
-        }
     </style>
 </head>
 <body>
     <div class="container">
         <div class="header">
-            <div class="tag">🤖 Dành cho Lớp 5 - Lớp 9</div>
+            <div class="tag">🤖 Lớp 5 - Lớp 9</div>
             <h1>Scratch & AI<br>Vibe Coding Kids</h1>
-            <p>10 buổi học trải nghiệm sức mạnh của Trí tuệ Nhân tạo thông qua ngôn ngữ lập trình Scratch. Trẻ không chỉ chơi game, mà sẽ tự tạo ra các ứng dụng AI thông minh.</p>
+            <p>Học tư duy lập trình với Scratch và sử dụng siêu AI (Antigravity/ChatGPT) như một "người bạn đồng hành" để tìm ý tưởng, gỡ lỗi và lập trình game nhanh hơn!</p>
         </div>
 
         <div class="stats">
@@ -241,157 +225,146 @@
                 <div class="stat-label">Thời lượng</div>
             </div>
             <div class="stat">
-                <div class="stat-value">8</div>
-                <div class="stat-label">Dự án AI</div>
+                <div class="stat-value">💯</div>
+                <div class="stat-label">Tư duy Logic</div>
             </div>
         </div>
 
         <div class="lessons">
             <!-- Buổi 1 -->
-            <a href="lesson-01.html" class="lesson-card">
+            <a href="#" class="lesson-card">
                 <div class="lesson-num l1">01</div>
                 <div class="lesson-info">
-                    <div class="lesson-title">Hello AI! Trợ lý ảo đầu tiên của em</div>
-                    <div class="lesson-desc">Tìm hiểu Trí tuệ Nhân tạo là gì. Sử dụng extension Text-to-Speech và Translate trong Scratch.</div>
+                    <div class="lesson-title">Làm quen Scratch & "Người bạn AI"</div>
+                    <div class="lesson-desc">Cài đặt Scratch. Học cách đặt câu hỏi (Prompt) cho AI để lấy ý tưởng kịch bản. Thực hành làm Hoạt hình giới thiệu bản thân.</div>
                     <div class="lesson-meta">
-                        <span class="lesson-badge badge-ai">🤖 NLP Cơ bản</span>
-                        <span class="lesson-badge">Dự án: App Dịch thuật Đa ngữ</span>
+                        <span class="lesson-badge badge-ai">🤖 Prompt AI cơ bản</span>
+                        <span class="lesson-badge">Dự án: Hoạt hình Bản thân</span>
                     </div>
                 </div>
-                <div class="lesson-arrow">→</div>
             </a>
 
             <!-- Buổi 2 -->
             <a href="#" class="lesson-card">
                 <div class="lesson-num l2">02</div>
                 <div class="lesson-info">
-                    <div class="lesson-title">Thị giác máy tính (Computer Vision)</div>
-                    <div class="lesson-desc">Sử dụng Camera để nhận diện khuôn mặt (Face Detection). AI hiểu biểu cảm của con người.</div>
+                    <div class="lesson-title">Tọa độ & Vòng lặp: Nhờ AI gỡ lỗi (Debug)</div>
+                    <div class="lesson-desc">Học trục tọa độ X-Y, vòng lặp Forever. Dạy bé cách "hỏi AI tại sao nhân vật của con đi sai hướng?".</div>
                     <div class="lesson-meta">
-                        <span class="lesson-badge badge-ai">👁️ Vision</span>
-                        <span class="lesson-badge badge-game">Dự án: Kính râm AI & Camera Filter</span>
+                        <span class="lesson-badge badge-ai">🤖 AI Debugging</span>
+                        <span class="lesson-badge badge-game">Dự án: Mèo đuổi chuột</span>
                     </div>
                 </div>
-                <div class="lesson-arrow">→</div>
             </a>
 
             <!-- Buổi 3 -->
             <a href="#" class="lesson-card">
                 <div class="lesson-num l3">03</div>
                 <div class="lesson-info">
-                    <div class="lesson-title">Vibe Coding bằng Chuyển động cơ thể</div>
-                    <div class="lesson-desc">Nhận diện tư thế cơ thể (Pose Tracking). Điều khiển nhân vật trong máy tính bằng tay và chân ngoài đời thực.</div>
+                    <div class="lesson-title">Cảm biến & Khối lệnh If-Else</div>
+                    <div class="lesson-desc">Câu lệnh điều kiện. Kỹ năng dùng AI để phân tích logic: "Làm sao để biết nhân vật đụng vào tường?".</div>
                     <div class="lesson-meta">
-                        <span class="lesson-badge badge-ai">🏃 Pose Tracking</span>
-                        <span class="lesson-badge badge-game">Dự án: Chém hoa quả bằng tay không</span>
+                        <span class="lesson-badge badge-ai">🤖 AI Logic Flow</span>
+                        <span class="lesson-badge badge-game">Dự án: Vượt Mê Cung</span>
                     </div>
                 </div>
-                <div class="lesson-arrow">→</div>
             </a>
 
             <!-- Buổi 4 -->
             <a href="#" class="lesson-card">
                 <div class="lesson-num l4">04</div>
                 <div class="lesson-info">
-                    <div class="lesson-title">Machine Learning: Dạy máy tính học</div>
-                    <div class="lesson-desc">Khái niệm Supervised Learning. Sử dụng Teachable Machine để tự huấn luyện mô hình phân loại hình ảnh.</div>
+                    <div class="lesson-title">Biến số (Variables) - Điểm và Mạng sống</div>
+                    <div class="lesson-desc">Khái niệm lưu trữ dữ liệu. Dùng AI để lên danh sách các tính năng cần có để game trở nên hấp dẫn hơn.</div>
                     <div class="lesson-meta">
-                        <span class="lesson-badge badge-ai">🧠 Machine Learning</span>
-                        <span class="lesson-badge">Dự án: Thùng rác phân loại thông minh</span>
+                        <span class="lesson-badge badge-ai">🤖 Game Design Ideas</span>
+                        <span class="lesson-badge badge-game">Dự án: Hứng Trái Cây</span>
                     </div>
                 </div>
-                <div class="lesson-arrow">→</div>
             </a>
 
             <!-- Buổi 5 -->
             <a href="#" class="lesson-card">
                 <div class="lesson-num l5">05</div>
                 <div class="lesson-info">
-                    <div class="lesson-title">Tạo Bot AI Phân tích Cảm xúc</div>
-                    <div class="lesson-desc">Sử dụng Machine Learning For Kids (ML4K) để huấn luyện AI nhận biết các câu nói Tích cực / Tiêu cực.</div>
+                    <div class="lesson-title">Truyền tin (Broadcast) - Luồng sự kiện</div>
+                    <div class="lesson-desc">Cách các nhân vật nói chuyện với nhau ngầm. Nhờ AI viết một kịch bản truyện ngụ ngôn 3 phân cảnh.</div>
                     <div class="lesson-meta">
-                        <span class="lesson-badge badge-ai">📝 Text Classification</span>
-                        <span class="lesson-badge">Dự án: Cú mèo Tâm lý học</span>
+                        <span class="lesson-badge badge-ai">🤖 AI StoryTelling</span>
+                        <span class="lesson-badge">Dự án: Chuyện Ngụ Ngôn</span>
                     </div>
                 </div>
-                <div class="lesson-arrow">→</div>
             </a>
 
             <!-- Buổi 6 -->
             <a href="#" class="lesson-card">
                 <div class="lesson-num l1">06</div>
                 <div class="lesson-info">
-                    <div class="lesson-title">Nhận diện Đồ vật (Object Detection)</div>
-                    <div class="lesson-desc">Tích hợp mô hình nhận diện vật thể vào Scratch. Game thiết kế dựa trên đồ vật xung quanh.</div>
+                    <div class="lesson-title">Vibe Coding 1: Tạo trọng lực (Gravity)</div>
+                    <div class="lesson-desc">Sử dụng AI để hỏi thuật toán tạo trọng lực cho game đi cảnh. Thực hành code Game Mario nhảy qua hố.</div>
                     <div class="lesson-meta">
-                        <span class="lesson-badge badge-ai">📦 Object Detection</span>
-                        <span class="lesson-badge badge-game">Dự án: Săn thú ảo trong nhà</span>
+                        <span class="lesson-badge badge-ai">🤖 Thuật toán & Math</span>
+                        <span class="lesson-badge badge-game">Dự án: Mario (Phần 1)</span>
                     </div>
                 </div>
-                <div class="lesson-arrow">→</div>
             </a>
 
             <!-- Buổi 7 -->
             <a href="#" class="lesson-card">
                 <div class="lesson-num l2">07</div>
                 <div class="lesson-info">
-                    <div class="lesson-title">Trí tuệ nhân tạo đối kháng</div>
-                    <div class="lesson-desc">Lập trình Game Oẳn tù tì (Rock, Paper, Scissors) kết hợp AI nhận diện bàn tay (Hand Tracking).</div>
+                    <div class="lesson-title">Vibe Coding 2: Kẻ thù di chuyển thông minh</div>
+                    <div class="lesson-desc">Hoàn thiện Game Mario. Thêm chướng ngại vật di chuyển. Nhờ AI tìm ra các lỗi bug có thể xảy ra trong game.</div>
                     <div class="lesson-meta">
-                        <span class="lesson-badge badge-ai">🖐️ Hand Tracking</span>
-                        <span class="lesson-badge badge-game">Dự án: Đấu trí với AI</span>
+                        <span class="lesson-badge badge-ai">🤖 Testing & QA</span>
+                        <span class="lesson-badge badge-game">Dự án: Mario (Phần 2)</span>
                     </div>
                 </div>
-                <div class="lesson-arrow">→</div>
             </a>
 
             <!-- Buổi 8 -->
             <a href="#" class="lesson-card">
                 <div class="lesson-num l3">08</div>
                 <div class="lesson-info">
-                    <div class="lesson-title">Nghệ thuật AI (AI Art)</div>
-                    <div class="lesson-desc">Kết hợp Voice Recognition (Nhận diện giọng nói) và công cụ Pen để vẽ tranh tự động.</div>
+                    <div class="lesson-title">Bản sao (Clones) - Sức mạnh nhân bản</div>
+                    <div class="lesson-desc">Tạo ra hàng loạt tia laser và kẻ địch. Tối ưu hóa code để máy không bị giật lag với sự trợ giúp từ AI.</div>
                     <div class="lesson-meta">
-                        <span class="lesson-badge badge-ai">🎨 Generative Arts</span>
-                        <span class="lesson-badge">Dự án: Cây bút thần kỳ</span>
+                        <span class="lesson-badge badge-ai">🤖 Tối ưu hóa (Optimize)</span>
+                        <span class="lesson-badge badge-game">Dự án: Chiến tranh Vũ trụ</span>
                     </div>
                 </div>
-                <div class="lesson-arrow">→</div>
             </a>
 
             <!-- Buổi 9 -->
             <a href="#" class="lesson-card">
                 <div class="lesson-num l4">09</div>
                 <div class="lesson-info">
-                    <div class="lesson-title">Lên ý tưởng Dự án Cuối khóa</div>
-                    <div class="lesson-desc">Quy trình Design Thinking. Học sinh tự chọn 1 mô hình AI (Text, Image, Pose) để thiết kế ứng dụng/game giải quyết vấn đề.</div>
+                    <div class="lesson-title">Hackathon: Lên ý tưởng & Lập trình dự án</div>
+                    <div class="lesson-desc">Học sinh trò chuyện với AI để Brainstorm ý tưởng làm game cuối khóa, phân chia công việc và thiết kế thuật toán.</div>
                     <div class="lesson-meta">
-                        <span class="lesson-badge">💡 Ideation</span>
-                        <span class="lesson-badge">Hackathon Phase 1</span>
+                        <span class="lesson-badge badge-ai">🤖 AI Brainstorming</span>
+                        <span class="lesson-badge">Dự án Cuối Khóa</span>
                     </div>
                 </div>
-                <div class="lesson-arrow">→</div>
             </a>
 
             <!-- Buổi 10 -->
             <a href="#" class="lesson-card">
                 <div class="lesson-num l5">10</div>
                 <div class="lesson-info">
-                    <div class="lesson-title">Hoàn thiện & Thuyết trình Dự án 🏆</div>
-                    <div class="lesson-desc">Hoàn thiện code, sửa lỗi, và học kỹ năng thuyết trình, giới thiệu sản phẩm công nghệ trước phụ huynh.</div>
+                    <div class="lesson-title">Thuyết trình & Lễ Tốt Nghiệp 🏆</div>
+                    <div class="lesson-desc">Hoàn thiện Game. Nhờ AI viết một dàn ý bài thuyết trình ấn tượng để tự tin báo cáo trước phụ huynh.</div>
                     <div class="lesson-meta">
-                        <span class="lesson-badge">🏆 Final Presentation</span>
-                        <span class="lesson-badge">Lễ Tốt nghiệp</span>
+                        <span class="lesson-badge badge-ai">🤖 Trợ lý Thuyết trình</span>
+                        <span class="lesson-badge">🏆 Báo cáo dự án</span>
                     </div>
                 </div>
-                <div class="lesson-arrow">→</div>
             </a>
 
         </div>
 
         <div class="footer">
-            <p>Giáo án được tối ưu hóa cho học sinh Lớp 5 - Lớp 9</p>
-            <p style="margin-top:8px;">Nền tảng sử dụng: Scratch 3.0 / MachineLearningForKids / PictoBlox</p>
+            <p>Giáo án tập trung vào Tư duy Lập trình (Scratch) và Tư duy Đặt câu hỏi cho AI (Prompt Engineering)</p>
         </div>
     </div>
 </body>
